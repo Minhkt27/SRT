@@ -19,7 +19,7 @@ srt-website/
 ├── lien-he.html        # Form liên hệ tư vấn, thông tin pháp nhân & Google Maps
 ├── assets/
 │   ├── style.css       # Toàn bộ CSS hệ thống, typography Montserrat, màu nhận diện SRT
-│   └── script.js       # Menu responsive, active link, hiệu ứng scroll reveal, mailto fallback
+│   └── script.js       # Menu responsive, active link, hiệu ứng scroll reveal, gửi form liên hệ qua Web3Forms
 ├── images/
 │   └── logo.jpg        # Logo nhận diện SRT
 ├── server.js           # Máy chủ tĩnh siêu nhẹ (Node.js built-in) để chạy local
