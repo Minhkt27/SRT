@@ -238,7 +238,7 @@ section{padding:88px 0;}
 }
 .cta-banner::after{
   content:"";position:absolute;right:-6%;top:-40%;width:280px;height:280px;
-  background:linear-gradient(160deg,var(--orange),var(--blue));opacity:.16;filter:blur(50px);border-radius:50%;
+  background:linear-gradient(160deg,var(--orange),var(--blue));opacity:.16;filter:blur(50px);border-radius:50%;pointer-events:none;
 }
 .cta-banner h3{font-size:26px;max-width:460px;position:relative;}
 .cta-banner p{color:rgba(255,255,255,.6);margin-top:10px;font-size:14px;position:relative;}

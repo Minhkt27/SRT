@@ -38,20 +38,39 @@ document.addEventListener('DOMContentLoaded', () => {
     revealEls.forEach(el => el.classList.add('in'));
   }
 
-  // Simple contact form (no backend — mailto fallback)
+  // Contact form — sent through Web3Forms
   const form = document.querySelector('#contact-form');
   if (form) {
-    form.addEventListener('submit', (e) => {
+    const status = document.querySelector('#form-status');
+    const button = form.querySelector('button[type="submit"]');
+    const showStatus = (text, color) => {
+      status.textContent = text;
+      status.style.color = color;
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = form.name.value.trim();
-      const phone = form.phone.value.trim();
-      const email = form.email.value.trim();
-      const message = form.message.value.trim();
-      const subject = encodeURIComponent('Yêu cầu tư vấn từ website SRT — ' + name);
-      const body = encodeURIComponent(
-        `Họ tên: ${name}\nSĐT: ${phone}\nEmail: ${email}\n\nNội dung:\n${message}`
-      );
-      window.location.href = `mailto:info@srtsolution.com?subject=${subject}&body=${body}`;
+      const data = new FormData(form);
+      data.set('subject', 'Yêu cầu tư vấn từ website SRT — ' + data.get('name').trim());
+
+      button.disabled = true;
+      showStatus('Đang gửi yêu cầu...', '#4A5468');
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: data
+        });
+        const result = await res.json();
+        if (!res.ok || !result.success) throw new Error(result.message || 'HTTP ' + res.status);
+        form.reset();
+        showStatus('Đã gửi yêu cầu. SRT sẽ phản hồi trong 24 giờ làm việc.', '#1A7F37');
+      } catch (err) {
+        console.error('Contact form:', err);
+        showStatus('Chưa gửi được yêu cầu. Vui lòng gọi 02466526714 hoặc email info@srtsolution.com.', '#C62828');
+      } finally {
+        button.disabled = false;
+      }
     });
   }
 });

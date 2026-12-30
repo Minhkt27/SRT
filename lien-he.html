@@ -45,7 +45,11 @@
 
       <div class="layer-card" style="border-top:3px solid var(--orange);padding:40px;">
         <h3 style="font-size:19px;margin-bottom:22px;">Gửi yêu cầu tư vấn</h3>
-        <form id="contact-form">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="e07f923b-cec1-4f05-a32a-140b68bab535">
+          <input type="hidden" name="subject" value="Yêu cầu tư vấn từ website SRT">
+          <input type="hidden" name="from_name" value="Website SRT">
+          <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="field-row">
             <div class="field">
               <label for="name">Họ và tên *</label>
@@ -71,7 +75,8 @@
           <button type="submit" class="btn btn-primary" style="border:none;">Gửi yêu cầu
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p style="font-size:12px;color:var(--silver-2);margin-top:14px;">* Form hiện gửi qua email trực tiếp (mailto). Có thể nối với hệ thống CRM/email nội bộ sau.</p>
+          <p id="form-status" role="status" aria-live="polite" style="font-size:14px;font-weight:600;line-height:1.6;margin-top:14px;"></p>
+          <p style="font-size:12px;color:#5B6472;line-height:1.6;margin-top:10px;">Thông tin bạn gửi được chuyển đến SRT qua dịch vụ Web3Forms và chỉ dùng để phản hồi yêu cầu của bạn.</p>
         </form>
       </div>
 
